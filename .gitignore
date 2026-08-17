@@ -1,0 +1,11 @@
+# binaries
+/c9
+/c9.exe
+/c9-linux
+
+# local state
+.c9/
+
+# logs and editor temp
+*.log
+*~
