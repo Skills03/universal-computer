@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1270" height="760" viewBox="0 0 1270 760">
+  <rect width="1270" height="760" fill="#0d1117"/>
+
+  <!-- subtle grid -->
+  <g stroke="#161b22" stroke-width="1">
+    <line x1="0" y1="190" x2="1270" y2="190"/>
+    <line x1="0" y1="570" x2="1270" y2="570"/>
+    <line x1="635" y1="190" x2="635" y2="570"/>
+  </g>
+
+  <!-- header -->
+  <text x="60" y="92" font-family="Consolas, Menlo, monospace" font-size="52" font-weight="bold" fill="#f0f6fc">cd into a computer</text>
+  <text x="62" y="132" font-family="Consolas, Menlo, monospace" font-size="22" fill="#8b949e">c9 — a universal computer · every machine is a folder under /</text>
+
+  <!-- left: tree -->
+  <g font-family="Consolas, Menlo, monospace" font-size="28" fill="#c9d1d9">
+    <text x="90" y="235" fill="#7ee787" font-weight="bold">/</text>
+    <text x="90" y="280">├─ rishabh<span fill="#8b949e">/</span></text>
+    <rect x="196" y="252" width="262" height="38" rx="6" fill="#1f2336" stroke="#d2a8ff" stroke-width="2"/>
+    <text x="90" y="325" fill="#d2a8ff">└─ sanjeev<span fill="#d2a8ff">/</span></text>
+    <text x="90" y="370">├─ pool<span fill="#8b949e">/</span></text>
+    <text x="90" y="415" fill="#8b949e">└─ …</text>
+  </g>
+  <text x="206" y="282" font-family="Consolas, Menlo, monospace" font-size="28" fill="#d2a8ff">sanjeev/</text>
+  <text x="330" y="250" font-family="Consolas, Menlo, monospace" font-size="18" fill="#d2a8ff">← pooling</text>
+
+  <!-- arrow -->
+  <path d="M 470 335 C 540 335, 560 335, 620 335" stroke="#7ee787" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#7ee787"/>
+    </marker>
+  </defs>
+
+  <!-- right: terminal -->
+  <rect x="650" y="210" width="560" height="390" rx="12" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <circle cx="682" cy="240" r="7" fill="#ff5f56"/>
+  <circle cx="708" cy="240" r="7" fill="#ffbd2e"/>
+  <circle cx="734" cy="240" r="7" fill="#27c93f"/>
+  <g font-family="Consolas, Menlo, monospace" font-size="22" fill="#c9d1d9">
+    <text x="690" y="290" fill="#8b949e">$ <tspan fill="#7ee787">c9 login</tspan></text>
+    <text x="690" y="328">/ % <tspan fill="#7ee787">ls</tspan></text>
+    <text x="690" y="364" fill="#8b949e">  rishabh/  <tspan fill="#d2a8ff">sanjeev/</tspan>  pool/</text>
+    <text x="690" y="402">/ % <tspan fill="#7ee787">cd sanjeev</tspan>          <tspan fill="#8b949e"># you are pooling</tspan></text>
+    <text x="690" y="440">/sanjeev % <tspan fill="#7ee787">mkdir team &amp;&amp; cd team</tspan></text>
+    <text x="690" y="478">/team % <tspan fill="#7ee787">{ echo 'cmd=python3 train.py';</tspan></text>
+    <text x="724" y="512" fill="#7ee787">cat } &lt;&gt; run/new</text>
+    <text x="690" y="550" fill="#8b949e">job 3 → sanjeev · [<tspan fill="#27c93f">done 0</tspan>]</text>
+  </g>
+
+  <!-- footer -->
+  <text x="60" y="700" font-family="Consolas, Menlo, monospace" font-size="20" fill="#8b949e">github.com/Skills03/universal-computer · MIT · Plan 9 + TLS · Go</text>
+</svg>
