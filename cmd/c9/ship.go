@@ -56,11 +56,15 @@ func ship(args []string) error {
 	remoteMport := fs.Int("rmport", 5661, "remote namespace port")
 	startPort := fs.Int("lport", 5690, "first local tunnel port to try")
 	fs.Parse(args)
-	if fs.NArg() != 1 {
-		return fmt.Errorf("usage: c9 ship ssh://user@host [-name folder]")
+	targets := fs.Args()
+	if len(targets) == 2 && targets[0] == "ssh" {
+		targets = targets[1:]
+	}
+	if len(targets) != 1 {
+		return fmt.Errorf("usage: c9 ship ssh://user@host  (or: c9 ship user@host)")
 	}
 
-	target := fs.Arg(0)
+	target := targets[0]
 	if !strings.Contains(target, "@") {
 		return fmt.Errorf("ssh url needs a user: ssh://user@host")
 	}
@@ -123,6 +127,8 @@ func ship(args []string) error {
 	var tunnel *exec.Cmd
 	startTunnel := func() (*exec.Cmd, chan error) {
 		t := exec.Command("ssh", "-N",
+			"-o", "BatchMode=yes",
+			"-o", "ConnectTimeout=15",
 			"-o", "ExitOnForwardFailure=yes",
 			"-o", "ServerAliveInterval=30",
 			"-o", "ServerAliveCountMax=3",
@@ -150,9 +156,9 @@ func ship(args []string) error {
 				return
 			}
 			if attempt < 2 {
-				// transient: stale forwards or a network blip
-				time.Sleep(5 * time.Second)
-				_ = execSSH(target, nil, cleanup)
+				// remote sshd needs time to release stale forwards,
+				// and rate-limits rapid reconnects: wait it out
+				time.Sleep(15 * time.Second)
 				continue
 			}
 			tunnelDied <- err

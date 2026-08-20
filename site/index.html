@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>c9 — one namespace, every machine</title>
+<meta name="description" content="c9 is a decentralized universal computer built on Plan 9's 9P protocol. Log in once and every machine becomes a folder you can cd into.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><span class="brand-mark">c9</span></a>
+    <div class="nav-links">
+      <a href="#idea">idea</a>
+      <a href="#features">primitives</a>
+      <a href="#session">session</a>
+      <a href="#architecture">architecture</a>
+      <a href="#security">security</a>
+      <a class="gh-link" href="https://github.com/Skills03/universal-computer" target="_blank" rel="noopener" aria-label="GitHub repository">
+        <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <a class="nav-cta" href="https://calendly.com/rishabhkharyal4/30min" target="_blank" rel="noopener">book a call</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="grid-bg"></div>
+  <div class="glow"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="badge">built on Plan 9's 9P protocol · TLS · Ed25519</div>
+      <h1>Every machine,<br><span class="accent">a folder.</span></h1>
+      <p class="lede">c9 is a decentralized universal computer. Log in once and every machine you own — or anyone shares — lives in one tree at <code>/</code>. Walk into it and you are pooling.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://calendly.com/rishabhkharyal4/30min" target="_blank" rel="noopener">book a 30-minute walkthrough <span class="arr">→</span></a>
+        <a class="btn btn-ghost" href="#idea">how it works</a>
+      </div>
+      <p class="hero-note">bring two machines, leave with one folder</p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-n">2</span><span class="stat-l">commands to start</span></div>
+        <div class="stat"><span class="stat-n">0</span><span class="stat-l">transfer steps</span></div>
+        <div class="stat"><span class="stat-n">3</span><span class="stat-l">moving parts</span></div>
+      </div>
+    </div>
+    <div class="hero-explorer" id="explorer">
+      <div class="exp-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="exp-title">/ — the universal computer</span>
+        <span class="exp-live"><span class="pulse"></span>3 online</span>
+      </div>
+      <div class="exp-body">
+        <div class="exp-tree" id="exp-tree"></div>
+        <div class="exp-pane">
+          <div class="exp-pane-bar" id="exp-file">—</div>
+          <pre id="exp-content"><span class="dim">click a machine. click a file.</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="idea">
+  <div class="section-grid">
+    <div class="sg-left">
+      <p class="kicker">01 — the idea</p>
+      <h2>There is no cluster.<br>There is a <span class="accent">filesystem.</span></h2>
+    </div>
+    <div class="sg-right">
+      <p class="lead">No sessions, no scheduler dashboard, no orchestration language. c9 collapses everything you used to do with a fleet into five filesystem verbs.</p>
+      <div class="mapping">
+        <div class="map-row"><span class="map-old">c9 online</span><span class="arrow">→</span><code>ls /</code></div>
+        <div class="map-row"><span class="map-old">c9 join sanjeev</span><span class="arrow">→</span><code>cd /sanjeev</code></div>
+        <div class="map-row"><span class="map-old">c9 leave</span><span class="arrow">→</span><code>cd ..</code></div>
+        <div class="map-row"><span class="map-old">c9 pool</span><span class="arrow">→</span><code>mkdir team</code></div>
+        <div class="map-row"><span class="map-old">c9 join pool</span><span class="arrow">→</span><code>cd team</code></div>
+        <div class="map-row"><span class="map-old">deploy scripts</span><span class="arrow">→</span><code>c9 ship ssh://…</code></div>
+      </div>
+      <p class="idea-line">The moment you are inside someone else's namespace, <em>you are pooling.</em></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark" id="features">
+  <div class="section-head">
+    <p class="kicker">02 — primitives</p>
+    <h2>Six ideas. <span class="accent">That's the whole system.</span></h2>
+  </div>
+  <div class="feat-list">
+    <div class="feat">
+      <div class="feat-num">01</div>
+      <div class="feat-body">
+        <h3>Presence is <code>ls</code></h3>
+        <p>Machines announce themselves over mDNS and the registry, then appear at <code>/</code>. Liveness is a heartbeat — when it stops, the folder vanishes. Nothing to configure, nothing to poll.</p>
+      </div>
+      <div class="feat-snip"><pre><code>/ % ls
+lightning/  rishabh@desktop/  team/  ws/</code></pre></div>
+    </div>
+    <div class="feat">
+      <div class="feat-num">02</div>
+      <div class="feat-body">
+        <h3><code>cd</code> is join</h3>
+        <p>Walking into a machine dials it over TLS, verifies its Ed25519 identity, and binds its resources into your namespace. Trust-on-first-use with persistent pins — a changed key fails loudly, never silently.</p>
+      </div>
+      <div class="feat-snip"><pre><code>/ % cd /lightning
+/lightning % cat specs
+{"cores":4,"os":"linux/amd64"}</code></pre></div>
+    </div>
+    <div class="feat">
+      <div class="feat-num">03</div>
+      <div class="feat-body">
+        <h3><code>mkdir</code> is a pool</h3>
+        <p>A pool is a signed directory — <code>{owner, seq, members, policy}</code> under an Ed25519 signature. Membership is the capability: join and every member can use every other member. Leave and the capability is revoked.</p>
+      </div>
+      <div class="feat-snip"><pre><code>/ % mkdir team
+/ % echo 'join lightning' > team/ctl
+/ % cat team/members
+rishabh@desktop
+lightning</code></pre></div>
+    </div>
+    <div class="feat">
+      <div class="feat-num">04</div>
+      <div class="feat-body">
+        <h3><code>run</code> is a file</h3>
+        <p>Jobs are namespaced processes. Write a spec, read back the id. Stream <code>stdout</code>, block on <code>wait</code>, signal with <code>kill</code>. Pool placement picks the least-loaded member — the job reports where it landed.</p>
+      </div>
+      <div class="feat-snip"><pre><code>/ws % run cmd=python3 train.py cores=2
+job 7
+epoch 160: loss=0.2811 w=2.0101
+[done 0]</code></pre></div>
+    </div>
+    <div class="feat">
+      <div class="feat-num">05</div>
+      <div class="feat-body">
+        <h3>Your workspace follows jobs</h3>
+        <p>Every job stages your <code>/ws</code> onto the machine before it runs and syncs changes back after. Files live in your namespace; machines are pure compute. Transfer ceases to exist as a concept.</p>
+      </div>
+      <div class="feat-snip"><pre><code>% cat ws/report.txt
+trained on linux: y = 2.0090x + 0.8613</code></pre></div>
+    </div>
+    <div class="feat">
+      <div class="feat-num">06</div>
+      <div class="feat-body">
+        <h3>Real isolation when you ask</h3>
+        <p>The <code>runc</code> backend runs jobs in OCI containers: images pulled from registries, cgroup quotas for cpu and memory, your workspace bind-mounted at <code>/ws</code>. Identical protocol, one flag.</p>
+      </div>
+      <div class="feat-snip"><pre><code>/ws % run image=oci://python:3.12 \
+      cmd=train.py cores=2 mem=1G</code></pre></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="session">
+  <div class="section-head">
+    <p class="kicker">03 — a real session</p>
+    <h2>This is not a mockup</h2>
+    <p class="section-sub">Everything below ran against a real studio in a datacenter, over SSH tunnels, in one login session.</p>
+  </div>
+  <div class="terminal big">
+    <div class="cmd-bar"><span></span><span></span><span></span><span class="cmd-title">c9 shell</span></div>
+    <pre id="typed"><code></code></pre>
+  </div>
+</section>
+
+<section class="section section-dark" id="architecture">
+  <div class="section-head">
+    <p class="kicker">04 — architecture</p>
+    <h2>Three moving parts. <span class="accent">Nothing centralized.</span></h2>
+  </div>
+  <div class="arch">
+    <div class="arch-node agent">
+      <div class="arch-node-icon">▣</div>
+      <h3>agent</h3>
+      <p>one per machine · exports cpu, gpu, mem, run as files · enforces every limit</p>
+      <span class="arch-tag">trust boundary</span>
+    </div>
+    <div class="arch-links">
+      <div class="arch-link l1"><span class="flow"></span></div>
+      <div class="arch-node registry">
+        <div class="arch-node-icon">◎</div>
+        <h3>registry</h3>
+        <p>rendezvous only · heartbeats + signed pool defs · holds pointers, never data</p>
+        <span class="arch-tag">kill it, nothing breaks</span>
+      </div>
+      <div class="arch-link l2"><span class="flow"></span></div>
+    </div>
+    <div class="arch-node ns">
+      <div class="arch-node-icon">⌂</div>
+      <h3>namespace</h3>
+      <p>yours · composed by <code>c9 login</code> · relays 9P over verified TLS on walk</p>
+      <span class="arch-tag">this tree is the computer</span>
+    </div>
+  </div>
+  <div class="tree">
+<pre><code>/                          <span class="dim">← one flat userspace</span>
+├── rishabh@desktop/        <span class="dim">← your machine</span>
+├── lightning/              <span class="dim">← a studio in a datacenter</span>
+├── team/                   <span class="dim">← a pool, made with mkdir</span>
+│   ├── ctl · members
+│   └── run/  gpu/
+└── ws/                     <span class="dim">← your workspace, it follows jobs</span></code></pre>
+  </div>
+</section>
+
+<section class="section" id="security">
+  <div class="section-grid">
+    <div class="sg-left">
+      <p class="kicker">05 — security</p>
+      <h2>Trust is explicit,<br><span class="accent">never implicit.</span></h2>
+    </div>
+    <div class="sg-right">
+      <div class="sec-item">
+        <h3><span class="sec-n">a</span> Every hop is TLS</h3>
+        <p>Nodes, registries, and namespaces serve 9P over TLS 1.3 with Ed25519 certificates. Keys are pinned on first use; revocation sticks; a changed key fails loudly.</p>
+      </div>
+      <div class="sec-item">
+        <h3><span class="sec-n">b</span> Capabilities, not logins</h3>
+        <p>Pool membership is the access token. Joining grants mutual use, leaving revokes it, owners can issue direct tokens. Every resource-affecting write is gated and audited.</p>
+      </div>
+      <div class="sec-item">
+        <h3><span class="sec-n">c</span> The agent is the boundary</h3>
+        <p>Whatever a client claims, the agent enforces cgroup, GPU, and container limits on its own hardware. A compromised machine simply looks offline to everyone else.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark" id="deploy">
+  <div class="section-head">
+    <p class="kicker">06 — deploy</p>
+    <h2>One line brings a machine online</h2>
+  </div>
+  <div class="hero-cmd center">
+    <div class="cmd-bar"><span></span><span></span><span></span><span class="cmd-title">terminal</span></div>
+    <pre><code><span class="p">$</span> c9 ship ssh://user@ssh.lightning.ai
+<span class="dim">installing c9 on ssh://user@ssh.lightning.ai (10.9 MB)</span>
+online as <span class="accent">/lightning</span> (agent tunnel tcp!127.0.0.1!5690)
+tunnels held by this process; Ctrl+C takes the machine offline
+
+<span class="p">$</span> c9 shell
+<span class="p">/ %</span> ls
+<span class="accent">lightning/</span> rishabh@desktop-5sm9v72/ team/ ws/</code></pre>
+  </div>
+</section>
+
+<section class="section" id="start">
+  <div class="section-head">
+    <p class="kicker">07 — get started</p>
+    <h2>Two commands</h2>
+  </div>
+  <div class="start-grid">
+    <div class="start-step">
+      <span class="step-num">1</span>
+      <h3>Install</h3>
+      <pre><code>go install ./cmd/c9</code></pre>
+    </div>
+    <div class="start-step">
+      <span class="step-num">2</span>
+      <h3>Log in</h3>
+      <pre><code>c9 login</code></pre>
+      <p class="step-note">identity is generated on first run. <code>ls /</code> shows every machine on your network. Done.</p>
+    </div>
+  </div>
+  <p class="final">The architecture spec — the single source of truth — lives at <code>ARCHITECTURE.md</code> in the repo.<br>
+  Questions? <a href="mailto:rishabh@universal-computer.com">rishabh@universal-computer.com</a></p>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="f-brand">
+      <span class="brand-mark">c9</span>
+      <p>a decentralized universal computer<br>built on Plan 9 primitives</p>
+    </div>
+    <div class="f-col">
+      <h4>start</h4>
+      <a href="#idea">the idea</a>
+      <a href="#features">primitives</a>
+      <a href="#deploy">deploy</a>
+      <a href="https://calendly.com/rishabhkharyal4/30min" target="_blank" rel="noopener">book a demo</a>
+    </div>
+    <div class="f-col">
+      <h4>under the hood</h4>
+      <a href="#architecture">architecture</a>
+      <a href="#security">security</a>
+      <a href="#session">real session</a>
+    </div>
+    <div class="f-col">
+      <h4>status</h4>
+      <span class="f-status"><span class="pulse"></span> all systems go</span>
+      <a class="f-gh" href="mailto:rishabh@universal-computer.com">
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M0 3.5A1.5 1.5 0 0 1 1.5 2h13A1.5 1.5 0 0 1 16 3.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 12.5v-9zM1.5 3a.5.5 0 0 0-.5.5v.792l7 4.375 7-4.375V3.5a.5.5 0 0 0-.5-.5h-13zm13.5 1.575-6.718 4.199a.75.75 0 0 1-.814 0L1 4.575V12.5a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5V4.575z"/></svg>
+        rishabh@universal-computer.com
+      </a>
+      <a class="f-gh" href="https://github.com/Skills03/universal-computer" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        source on github
+      </a>
+      <span class="f-meta">9P2000 · TLS 1.3 · Ed25519 · Go</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
