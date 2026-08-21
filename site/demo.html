@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo — c9, one namespace every machine</title>
+<meta name="description" content="See how c9 turns computers into folders — a 90-second demo of logging in, pooling a cloud GPU, and training with zero transfer steps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Demo — c9, one namespace every machine">
+<meta property="og:description" content="See how c9 turns computers into folders — log in, pool a cloud GPU, train with zero transfer steps.">
+<meta property="og:image" content="https://universal-computer.com/og.png">
+<meta property="og:url" content="https://universal-computer.com/demo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<style>
+  .demo-hero { padding: 150px 28px 70px; text-align: center; position: relative; }
+  .demo-hero .kicker { margin-bottom: 14px; }
+  .demo-hero h1 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); margin-bottom: 18px; }
+  .demo-hero p { color: var(--dim); font-size: 1.08rem; max-width: 560px; margin: 0 auto; }
+  .video-shell {
+    max-width: 860px; margin: 50px auto 0; aspect-ratio: 16/9;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+    overflow: hidden; box-shadow: 0 30px 90px rgba(0,0,0,0.5);
+  }
+  .video-shell video { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
+  .video-soon { text-align: center; color: var(--dimmer); font-family: var(--mono); font-size: 0.9rem; }
+  .video-soon .big { font-size: 2.4rem; color: var(--dim); margin-bottom: 10px; display: block; }
+  .beats { max-width: 860px; margin: 70px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .beat { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px 22px; }
+  .beat h3 { font-size: 1rem; margin-bottom: 8px; }
+  .beat h3 span { font-family: var(--mono); color: var(--accent); margin-right: 8px; font-size: 0.8rem; }
+  .beat p { color: var(--dim); font-size: 0.9rem; }
+  .calendly-wrap { max-width: 860px; margin: 70px auto 0; }
+  .calendly-inline-widget { min-width: 320px; height: 700px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
+  .back { text-align: center; margin-top: 60px; padding-bottom: 80px; }
+  .back a { color: var(--dimmer); font-family: var(--mono); font-size: 0.85rem; }
+  .back a:hover { color: var(--accent); }
+  @media (max-width: 860px) {
+    .beats { grid-template-columns: 1fr; }
+    .calendly-inline-widget { height: 780px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/"><span class="brand-mark">c9</span></a>
+    <div class="nav-links">
+      <a href="/#idea">idea</a>
+      <a href="/#features">primitives</a>
+      <a href="/#architecture">architecture</a>
+      <a class="nav-cta" href="https://calendly.com/rishabhkharyal4/30min" target="_blank" rel="noopener">book a call</a>
+    </div>
+  </div>
+</nav>
+
+<header class="demo-hero">
+  <div class="grid-bg"></div>
+  <p class="kicker">the 90-second demo</p>
+  <h1>Two machines. One folder.<br><span class="accent">No transfer steps.</span></h1>
+  <p>This is the whole product. Watch it, then book 20 minutes and I'll set you up live on your own machines.</p>
+
+  <div class="video-shell">
+    <video controls autoplay muted loop playsinline preload="metadata" src="/demo.webm"></video>
+  </div>
+
+  <div class="beats">
+    <div class="beat">
+      <h3><span>01</span>login</h3>
+      <p><code>c9 login</code> on both machines. <code>ls /</code> shows them as folders.</p>
+    </div>
+    <div class="beat">
+      <h3><span>02</span>pool</h3>
+      <p><code>cd /lightning</code> — you're inside the cloud GPU. <code>mkdir team</code> — you're pooling.</p>
+    </div>
+    <div class="beat">
+      <h3><span>03</span>run</h3>
+      <p><code>run cmd=train.py</code> — output streams back, results land in your folder.</p>
+    </div>
+  </div>
+
+  <div class="calendly-wrap">
+    <div class="calendly-inline-widget" data-url="https://calendly.com/rishabhkharyal4/30min?hide_gdpr_banner=1&primary_color=ffb01f"></div>
+    <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+  </div>
+
+  <div class="back"><a href="/">← back to universal-computer.com</a></div>
+</header>
+
+</body>
+</html>

@@ -9,14 +9,14 @@ import (
 	"os"
 	"os/signal"
 
-	"c9/internal/agent"
-	"c9/internal/identity"
-	"c9/internal/mdns"
-	"c9/internal/mount"
-	"c9/internal/nine"
-	"c9/internal/registry"
-	"c9/internal/shell"
-	"c9/internal/trust"
+	"github.com/Skills03/universal-computer/internal/agent"
+	"github.com/Skills03/universal-computer/internal/identity"
+	"github.com/Skills03/universal-computer/internal/mdns"
+	"github.com/Skills03/universal-computer/internal/mount"
+	"github.com/Skills03/universal-computer/internal/nine"
+	"github.com/Skills03/universal-computer/internal/registry"
+	"github.com/Skills03/universal-computer/internal/shell"
+	"github.com/Skills03/universal-computer/internal/trust"
 )
 
 // login starts the whole session: identity, agent, discovery, the

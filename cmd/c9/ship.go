@@ -18,7 +18,7 @@ import (
 	"strings"
 	"time"
 
-	"c9/internal/identity"
+	"github.com/Skills03/universal-computer/internal/identity"
 )
 
 // ship brings a machine online in one command:

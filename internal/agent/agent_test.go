@@ -9,8 +9,8 @@ import (
 	"9fans.net/go/plan9"
 	"9fans.net/go/plan9/client"
 
-	"c9/internal/identity"
-	"c9/internal/nine"
+	"github.com/Skills03/universal-computer/internal/identity"
+	"github.com/Skills03/universal-computer/internal/nine"
 )
 
 func testID(t *testing.T) *identity.Identity {

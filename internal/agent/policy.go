@@ -7,9 +7,9 @@ import (
 	"sync"
 	"time"
 
-	"c9/internal/nine"
-	"c9/internal/pool"
-	"c9/internal/registry"
+	"github.com/Skills03/universal-computer/internal/nine"
+	"github.com/Skills03/universal-computer/internal/pool"
+	"github.com/Skills03/universal-computer/internal/registry"
 )
 
 // policy authorizes resource use on this node. A caller may allocate or

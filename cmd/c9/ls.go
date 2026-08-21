@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"c9/internal/mdns"
+	"github.com/Skills03/universal-computer/internal/mdns"
 )
 
 func ls(args []string) error {

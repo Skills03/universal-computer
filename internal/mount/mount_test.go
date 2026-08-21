@@ -17,11 +17,11 @@ import (
 	"9fans.net/go/plan9"
 	"9fans.net/go/plan9/client"
 
-	"c9/internal/agent"
-	"c9/internal/identity"
-	"c9/internal/nine"
-	"c9/internal/registry"
-	"c9/internal/trust"
+	"github.com/Skills03/universal-computer/internal/agent"
+	"github.com/Skills03/universal-computer/internal/identity"
+	"github.com/Skills03/universal-computer/internal/nine"
+	"github.com/Skills03/universal-computer/internal/registry"
+	"github.com/Skills03/universal-computer/internal/trust"
 )
 
 func makeID(t *testing.T, name string) *identity.Identity {

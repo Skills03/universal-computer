@@ -1,15 +1,15 @@
-module c9
+module github.com/Skills03/universal-computer
 
 go 1.26.5
 
 require (
 	9fans.net/go v0.0.7
+	bazil.org/fuse v0.0.0-20230120002735-62a210ff1fd5
 	github.com/grandcat/zeroconf v1.0.0
 	github.com/shirou/gopsutil/v4 v4.26.7
 )
 
 require (
-	bazil.org/fuse v0.0.0-20230120002735-62a210ff1fd5 // indirect
 	github.com/cenkalti/backoff v2.2.1+incompatible // indirect
 	github.com/ebitengine/purego v0.10.2 // indirect
 	github.com/go-ole/go-ole v1.2.6 // indirect

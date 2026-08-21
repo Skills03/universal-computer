@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"c9/internal/identity"
+	"github.com/Skills03/universal-computer/internal/identity"
 )
 
 // shipState records a shipped machine so `c9 ship down`, restarts, and

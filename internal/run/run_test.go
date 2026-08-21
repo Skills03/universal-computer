@@ -10,7 +10,7 @@ import (
 	"9fans.net/go/plan9"
 	"9fans.net/go/plan9/client"
 
-	"c9/internal/nine"
+	"github.com/Skills03/universal-computer/internal/nine"
 )
 
 func echoCmd() string {

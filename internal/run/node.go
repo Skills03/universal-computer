@@ -8,7 +8,7 @@ import (
 
 	"9fans.net/go/plan9"
 
-	"c9/internal/nine"
+	"github.com/Skills03/universal-computer/internal/nine"
 )
 
 // runDir is the /run directory: the "new" file plus one dir per job.

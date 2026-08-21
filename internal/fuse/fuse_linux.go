@@ -14,7 +14,7 @@ import (
 	"bazil.org/fuse"
 	"bazil.org/fuse/fs"
 	"9fans.net/go/plan9"
-	"c9/internal/nine"
+	"github.com/Skills03/universal-computer/internal/nine"
 )
 
 // Mount serves root at mountpoint. Mount() blocks until the kernel has

@@ -12,7 +12,7 @@ import (
 	"9fans.net/go/plan9"
 	"9fans.net/go/plan9/client"
 
-	"c9/internal/trust"
+	"github.com/Skills03/universal-computer/internal/trust"
 )
 
 // dialNS connects to the submitter's namespace. With nskey (always present

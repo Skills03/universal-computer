@@ -6,7 +6,7 @@ import (
 	"strings"
 	"sync"
 
-	"c9/internal/nine"
+	"github.com/Skills03/universal-computer/internal/nine"
 )
 
 // Quota tracks one resource's limit and usage. Enforcement is admission

@@ -10,8 +10,8 @@ import (
 	"9fans.net/go/plan9"
 	"9fans.net/go/plan9/client"
 
-	"c9/internal/nine"
-	"c9/internal/run"
+	"github.com/Skills03/universal-computer/internal/nine"
+	"github.com/Skills03/universal-computer/internal/run"
 )
 
 func serveTree(t *testing.T, root *nine.Dir) string {

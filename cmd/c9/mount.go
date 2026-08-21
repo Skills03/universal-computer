@@ -9,9 +9,9 @@ import (
 	"os"
 	"os/signal"
 
-	"c9/internal/identity"
-	"c9/internal/mount"
-	"c9/internal/nine"
+	"github.com/Skills03/universal-computer/internal/identity"
+	"github.com/Skills03/universal-computer/internal/mount"
+	"github.com/Skills03/universal-computer/internal/nine"
 )
 
 func runMount(args []string) error {

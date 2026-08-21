@@ -6,8 +6,8 @@ import (
 	"strings"
 	"time"
 
-	"c9/internal/mdns"
-	"c9/internal/registry"
+	"github.com/Skills03/universal-computer/internal/mdns"
+	"github.com/Skills03/universal-computer/internal/registry"
 )
 
 // mdnssource discovers node agents via mDNS and feeds them as registry

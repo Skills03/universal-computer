@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"os"
 
-	"c9/internal/identity"
-	"c9/internal/shell"
-	"c9/internal/trust"
+	"github.com/Skills03/universal-computer/internal/identity"
+	"github.com/Skills03/universal-computer/internal/shell"
+	"github.com/Skills03/universal-computer/internal/trust"
 )
 
 // shellCmd attaches to a running namespace and drops into the c9 shell.

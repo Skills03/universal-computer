@@ -9,13 +9,13 @@ import (
 	"testing"
 	"time"
 
-	"c9/internal/identity"
-	"c9/internal/trust"
+	"github.com/Skills03/universal-computer/internal/identity"
+	"github.com/Skills03/universal-computer/internal/trust"
 
 	"9fans.net/go/plan9"
 
-	"c9/internal/nine"
-	"c9/internal/pool"
+	"github.com/Skills03/universal-computer/internal/nine"
+	"github.com/Skills03/universal-computer/internal/pool"
 )
 
 func serveRegistry(t *testing.T, root *nine.Dir) string {

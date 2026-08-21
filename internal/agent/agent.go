@@ -15,9 +15,9 @@ import (
 	"github.com/shirou/gopsutil/v4/disk"
 	"github.com/shirou/gopsutil/v4/mem"
 
-	"c9/internal/identity"
-	"c9/internal/nine"
-	"c9/internal/run"
+	"github.com/Skills03/universal-computer/internal/identity"
+	"github.com/Skills03/universal-computer/internal/nine"
+	"github.com/Skills03/universal-computer/internal/run"
 )
 
 // Version is the c9 protocol/agent version, published in specs.

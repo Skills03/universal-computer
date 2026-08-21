@@ -5,7 +5,7 @@ package main
 import (
 	"fmt"
 
-	"c9/internal/nine"
+	"github.com/Skills03/universal-computer/internal/nine"
 )
 
 func fuseMount(_ *nine.Dir, _ string) error {

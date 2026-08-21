@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"c9/internal/nine"
+	"github.com/Skills03/universal-computer/internal/nine"
 )
 
 // AllocTTL is how long a GPU allocation lasts before it is reclaimed.

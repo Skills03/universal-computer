@@ -4,7 +4,7 @@ import (
 	"flag"
 	"fmt"
 
-	"c9/internal/identity"
+	"github.com/Skills03/universal-computer/internal/identity"
 )
 
 func key(args []string) error {

@@ -16,9 +16,9 @@ import (
 	"9fans.net/go/plan9"
 	"9fans.net/go/plan9/client"
 
-	"c9/internal/nine"
-	"c9/internal/pool"
-	"c9/internal/trust"
+	"github.com/Skills03/universal-computer/internal/nine"
+	"github.com/Skills03/universal-computer/internal/pool"
+	"github.com/Skills03/universal-computer/internal/trust"
 )
 
 const (
