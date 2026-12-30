@@ -94,7 +94,7 @@ func ociConfig(j *Job, bundle, wsDir string) ([]byte, error) {
 		Version: "1.0.2",
 		Process: &ociProc{
 			Terminal: false,
-			User:     ociUser{UID: 0, GID: 0},
+			User:     ociUser{UID: 65534, GID: 65534},
 			Args:     fields,
 			Env:      JobEnv(j.spec),
 			Cwd:      cwd,
@@ -103,7 +103,7 @@ func ociConfig(j *Job, bundle, wsDir string) ([]byte, error) {
 		Mounts: mounts,
 		Linux: &ociLinux{
 			Namespaces: []ociNamespace{
-				{Type: "pid"}, {Type: "ipc"}, {Type: "uts"}, {Type: "mount"},
+				{Type: "pid"}, {Type: "ipc"}, {Type: "uts"}, {Type: "mount"}, {Type: "network"},
 			},
 		},
 	}

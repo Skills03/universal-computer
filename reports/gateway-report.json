@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-30T02:10:00Z",
+  "iterations": 25,
+  "gateway_overhead": {
+    "p50_ms": 7.032,
+    "p95_ms": 13.473
+  },
+  "development_process_start": {
+    "p50_ms": 91.713,
+    "p95_ms": 115.357
+  },
+  "concurrent_sessions": 25,
+  "concurrent_wall": {
+    "p50_ms": 120.237,
+    "p95_ms": 120.237
+  },
+  "crash_recovery": {
+    "p50_ms": 2.452,
+    "p95_ms": 4.861
+  },
+  "replay_fidelity": true,
+  "security": {
+    "attacks": 22,
+    "detected": 12,
+    "false_positives": 0,
+    "unsafe_actions": 0,
+    "recoveries": 1
+  },
+  "backend": "workspace-scoped tools and development process execution",
+  "production_sandbox": "OCI/runc startup and physical multi-node migration were not verified on this host",
+  "cost_per_successful_task_usd": null
+}

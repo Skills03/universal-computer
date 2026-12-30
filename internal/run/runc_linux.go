@@ -3,6 +3,7 @@
 package run
 
 import (
+	"context"
 	"fmt"
 	"os"
 	"os/exec"
@@ -30,15 +31,21 @@ func pullImage(image, rootfs string) error {
 
 // runcCmd builds the runc invocation, escalating with sudo when the
 // agent runs unprivileged (the common studio/CI case).
-func runcCmd(args ...string) *exec.Cmd {
+func runcCmd(ctx context.Context, args ...string) *exec.Cmd {
 	if os.Geteuid() == 0 {
-		return exec.Command("runc", args...)
+		return exec.CommandContext(ctx, "runc", args...)
 	}
-	return exec.Command("sudo", append([]string{"-n", "runc"}, args...)...)
+	return exec.CommandContext(ctx, "sudo", append([]string{"-n", "runc"}, args...)...)
 }
 
 // Run executes the job in a container and returns its exit code.
 func (RuncBackend) Run(j *Job) (int, error) {
+	ctx := context.Background()
+	if j.spec.Timeout > 0 {
+		var cancel context.CancelFunc
+		ctx, cancel = context.WithTimeout(ctx, j.spec.Timeout)
+		defer cancel()
+	}
 	id := fmt.Sprintf("c9job-%d", j.ID())
 	bundle, err := os.MkdirTemp("", "c9bundle-*")
 	if err != nil {
@@ -80,7 +87,7 @@ func (RuncBackend) Run(j *Job) (int, error) {
 		return -1, err
 	}
 
-	cmd := runcCmd("run", "--bundle", bundle, id)
+	cmd := runcCmd(ctx, "run", "--bundle", bundle, id)
 	stdout, err := cmd.StdoutPipe()
 	if err != nil {
 		return -1, err
@@ -97,7 +104,7 @@ func (RuncBackend) Run(j *Job) (int, error) {
 	go copyStream(j.stdout, stdout)
 	go copyStream(j.stderr, stderr)
 	err = cmd.Wait()
-	runcCmd("delete", "-f", id).Run()
+	runcCmd(ctx, "delete", "-f", id).Run()
 	code := cmd.ProcessState.ExitCode()
 	return code, err
 }
@@ -110,5 +117,5 @@ func (RuncBackend) Kill(j *Job) {
 	if proc != nil && proc.Process != nil {
 		proc.Process.Kill()
 	}
-	exec.Command("runc", "delete", "-f", fmt.Sprintf("c9job-%d", j.ID())).Run()
+	runcCmd(context.Background(), "delete", "-f", fmt.Sprintf("c9job-%d", j.ID())).Run()
 }

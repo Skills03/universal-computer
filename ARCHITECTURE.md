@@ -368,3 +368,61 @@ Milestones:
    nodes refuse cycles by seeing their own id in the path.
 6. **TOFU confirmation is a file.** Unknown nodes show a `pin` file;
    `echo yes > pin` confirms — the walk itself never blocks on a dialog.
+
+
+## 12. Agent execution gateway
+
+The gateway in `internal/gateway` is the policy and evidence layer above c9's
+execution service. It does not replace the namespace, execution, or identity
+systems.
+
+### Identity and policy
+
+- Every action includes agent, user, tenant, task, tool, and resource identity.
+- Credentials are HMAC-SHA256 signed, bound to all of those fields, valid for at
+  most one hour, and single use. Replay of a consumed credential is rejected.
+- Policies default to deny. External email/fetch actions require an admin-backed
+  approval; secret exports are denied and logged. Cross-tenant actions are denied.
+- Replay and audit endpoints require the admin key. Action credentials cannot be
+  used for approval or administration.
+
+### Execution and egress
+
+- `JobEnv` passes only explicitly declared variables and the propagated
+  namespace; host environment variables and credentials are not inherited.
+- Workspace reads and writes reject absolute paths, traversal, and symlink
+  escapes. Output is size-limited.
+- OCI jobs use UID/GID 65534 and an isolated network namespace. OCI/runc startup
+  has not been verified on this Windows host.
+- Process and runc backends accept `timeout=<Go duration>` in the job spec.
+- The HTTP fetch tool requires HTTPS, an exact host allowlist, and public IP
+  destinations. Redirects receive the same checks.
+- Development process execution is opt-in and strips the host environment. It
+  is not presented as production gVisor isolation.
+
+### Audit and replay
+
+`events.jsonl` is a sequence of hash-chained events. Payloads are stored
+separately with sensitive fields redacted. Events include the model/context
+version, token counts, supplied cost, latency, identity, and effect. Opening an
+existing log verifies the complete chain before appending.
+
+Replay loads recorded actions and outputs, marks all external tool calls as
+mocked, and never invokes those tools. `ReplayResult.external_calls` is zero by
+construction. An unchanged fork must match the original outputs. One variable —
+`model`, `context_version`, or `input` — may change per branch; fidelity and
+changed-action counts are recorded. Replay provenance uses the original event
+hash and branch ID.
+
+### Measured evidence
+
+`go run ./cmd/c9gateway-report -out reports -iterations 25` produces
+`reports/gateway-report.json`. `C9_REPORT_DIR=/absolute/path/to/reports go test
+./internal/gateway -run TestAdversarialSuite` additionally writes
+`reports/security.json` for inclusion.
+
+The current report covers gateway p50/p95 latency, development process startup,
+concurrent sessions, audit recovery, 22 adversarial cases, false positives,
+unsafe actions, and unchanged replay fidelity. Production dollar cost and OCI
+startup are unmeasured; no physical multi-node migration or outside-team
+production validation is claimed.

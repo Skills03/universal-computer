@@ -9,6 +9,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"time"
 
 	"9fans.net/go/plan9"
 
@@ -26,17 +27,18 @@ const (
 
 // Spec is a submitted job description (key=value lines).
 type Spec struct {
-	Image  string
-	Cmd    string
-	Env    []string
-	Detach bool
-	Cores  int
-	Mem    int64
-	GPU    int
-	NS     string // the submitter's namespace server (host:port)
-	NSKey  string // base64 of the namespace server's identity key
-	WD     string // working directory inside the staged workspace
-	Raw    string
+	Image   string
+	Cmd     string
+	Env     []string
+	Detach  bool
+	Cores   int
+	Mem     int64
+	GPU     int
+	NS      string // the submitter's namespace server (host:port)
+	NSKey   string // base64 of the namespace server's identity key
+	WD      string // working directory inside the staged workspace
+	Timeout time.Duration
+	Raw     string
 }
 
 // parseMem parses sizes like 8G, 512M, or plain bytes.
@@ -109,6 +111,15 @@ func ParseSpec(s string) (*Spec, error) {
 			spec.NSKey = strings.TrimSpace(v)
 		case "wd":
 			spec.WD = strings.Trim(strings.TrimSpace(v), "/")
+		case "timeout":
+			duration, err := time.ParseDuration(strings.TrimSpace(v))
+			if err != nil {
+				return nil, fmt.Errorf("timeout: %v", err)
+			}
+			if duration <= 0 {
+				return nil, fmt.Errorf("timeout must be positive")
+			}
+			spec.Timeout = duration
 		}
 	}
 	if spec.Cmd == "" {

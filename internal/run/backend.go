@@ -1,18 +1,17 @@
 package run
 
 import (
+	"context"
 	"fmt"
-	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
 )
 
-// JobEnv returns the environment for the job's process: the machine
-// environment plus the spec's env entries, and C9_NAMESPACE when the
-// submitter's namespace was propagated with the submit.
+// JobEnv returns only explicitly declared environment entries and the
+// propagated c9 namespace. Host credentials are never inherited implicitly.
 func JobEnv(spec *Spec) []string {
-	env := append(os.Environ(), spec.Env...)
+	env := append([]string{}, spec.Env...)
 	if spec.NS != "" {
 		env = append(env, "C9_NAMESPACE="+spec.NS)
 	}
@@ -37,7 +36,13 @@ func (processBackend) Run(j *Job) (int, error) {
 	if len(fields) == 0 {
 		return -1, fmt.Errorf("empty command")
 	}
-	cmd := exec.Command(fields[0], fields[1:]...)
+	ctx := context.Background()
+	if j.spec.Timeout > 0 {
+		var cancel context.CancelFunc
+		ctx, cancel = context.WithTimeout(ctx, j.spec.Timeout)
+		defer cancel()
+	}
+	cmd := exec.CommandContext(ctx, fields[0], fields[1:]...)
 	cmd.Env = JobEnv(j.spec)
 	// namespace propagation: stage the submitter's workspace and run
 	// inside it, then sync changes back
